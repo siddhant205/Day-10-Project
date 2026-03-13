@@ -32,15 +32,11 @@
         <div id="results" class="mt-8 space-y-4"></div>
     </div>
 
-    <script type="module">
-        // Note: For a real app, never expose your API key on the frontend.
-        // Use a backend proxy for production!
+    <script type="module"
         import { GoogleGenerativeAI } from "https://esm.run/@google/generative-ai";
 
         const API_KEY = "your api key";
         const genAI = new GoogleGenerativeAI(API_KEY);
-
-        // Preview image logic
         document.getElementById('imageInput').onchange = evt => {
             const [file] = imageInput.files;
             if (file) {
@@ -58,7 +54,7 @@
 
             if (fileInput.files.length === 0) return alert("Please upload a photo first!");
 
-            // UI Feedback
+            
             loader.classList.remove('hidden');
             resultsDiv.innerHTML = "";
             btn.disabled = true;
@@ -83,7 +79,7 @@
 
                 const text = result.response.text();
                 
-                // Simple formatting for display
+                
                 resultsDiv.innerHTML = text.split('\n').map(line => 
                     line.trim() ? `<div class="p-3 bg-gray-700 rounded-lg text-sm border-l-4 border-pink-500">${line}</div>` : ''
                 ).join('');
@@ -97,4 +93,5 @@
         }
     </script>
 </body>
+
 </html>
